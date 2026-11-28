@@ -579,7 +579,7 @@
             <a href='about.html' class='nav-link'><i data-lucide='building-2'></i>About</a>
             <a href='sectors.html' class='nav-link active'><i data-lucide='pie-chart'></i>Sectors</a>
             <a href='opportunities.html' class='nav-link'><i data-lucide='trending-up'></i>Opportunities</a>
-            <a href='partnerships.html' class='nav-link'><i??-lucide='handshake'></i>Partnerships</a>
+            <a href='partnerships.html' class='nav-link'><i data-lucide='handshake'></i>Partnerships</a>
             <a href='expansion.html' class='nav-link'><i data-lucide='map'></i>Expansion</a>
             <a href='contact.html' class='nav-link'><i data-lucide='mail'></i>Contact</a>
         </div>
@@ -631,6 +631,19 @@
         </div>
 
         <div class="grid-container">
+            <!-- MINING SECTOR CARD (now first) -->
+            <div class="sector-card" data-sector="mining">
+                <i data-lucide="pickaxe" class="sector-icon"></i>
+                <h3>Mining</h3>
+                <p>Responsible extraction of gold, rare earths, and industrial minerals. We partner with licensed operators to unlock Africa's mineral wealth with 24-35% target returns.</p>
+                <div class="pill-box">
+                    <span class="pill">Gold</span>
+                    <span class="pill">Rare Earths</span>
+                    <span class="pill">Industrial Minerals</span>
+                </div>
+                <div class="read-more-link">Tap to read more <i data-lucide="arrow-right"></i></div>
+            </div>
+
             <div class="sector-card" data-sector="realestate">
                 <i data-lucide="building" class="sector-icon"></i>
                 <h3>Real Estate</h3>
@@ -761,7 +774,7 @@
                 <img src="Images/in.webp" alt="LinkedIn" class="social-icon-img"> LinkedIn
             </a>
         </div>
-        <p style="color: #888; font-size: clamp(10px, 3vw, 13px); letter-spacing: 0.5px;">© 2026 Richyards Investors. All Rights Reserved. | Empowering Generations Through Strategic Investment</p>
+        <p style="color: #888; font-size: clamp(10px, 3vw, 13px); letter-spacing: 0.5px;">Â© 2026 Richyards Investors. All Rights Reserved. | Empowering Generations Through Strategic Investment</p>
     </footer>
 
     <a href="https://wa.me/254115777999" target="_blank" class="whatsapp-float">
@@ -770,6 +783,41 @@
 
     <script>
         const sectorData = {
+            mining: {
+                title: 'Mining Sector',
+                overview: 'Kenya\'s mining sector is emerging as a high-growth frontier, with significant deposits of gold, rare earth elements, and industrial minerals. We invest in licensed, responsible extraction projects and value-addition processing that align with international ESG standards and local community development.',
+                highlights: [
+                    'Kenya holds Africa\'s largest deposits of rare earth elements (Mrima Hill, Kwale)',
+                    'Gold production growing 12-15% annually with new licensed operations',
+                    'Government reforms under the Mining Act 2016 streamline licensing and royalties',
+                    'Growing global demand for strategic minerals for clean energy technologies',
+                    'Strong export potential to Asia, Europe, and Middle East markets'
+                ],
+                market: 'Kenya\'s mining sector contributes approximately 1% of GDP but is poised for rapid expansion following recent discoveries and regulatory modernization. The country\'s geological surveys indicate untapped deposits of gold, rare earths, niobium, and industrial minerals. The government\'s 2030 vision targets mining as a key economic pillar, with incentives for value-addition and local processing.',
+                returns: [
+                    { value: '24-35%', label: 'Target ROI', detail: 'Annually' },
+                    { value: '5-7 years', label: 'Hold Period', detail: 'Exploration to production' },
+                    { value: '$500K', label: 'Min Investment', detail: 'Per project' }
+                ],
+                requirements: [
+                    'Mining License: Valid prospecting or mining license from Ministry of Mining',
+                    'Environmental Compliance: NEMA EIA approval and environmental management plan',
+                    'Community Engagement: Local community development agreements and benefit-sharing',
+                    'Land Access: Clear land tenure and compensation agreements with landowners',
+                    'Health & Safety: Compliance with OSHA and mining safety regulations'
+                ],
+                projects: [
+                    'Gold mining and refining operations (Migori, Kakamega, Vihiga counties)',
+                    'Rare earth element extraction and processing (Kwale, Mrima Hill)',
+                    'Industrial minerals (fluorspar, limestone, gypsum) for construction and manufacturing',
+                    'Value-addition processing facilities for export-oriented mineral products'
+                ],
+                risks: [
+                    { title: 'Regulatory & Licensing Risk', mitigation: 'Legal due diligence; government relations; compliance with Mining Act 2016.' },
+                    { title: 'Commodity Price Volatility', mitigation: 'Forward sales contracts; diversified mineral portfolio; hedging strategies.' },
+                    { title: 'Environmental & Social Risk', mitigation: 'ESG framework; community engagement; environmental rehabilitation plans.' }
+                ]
+            },
             realestate: {
                 title: 'Real Estate Sector',
                 overview: 'Kenya\'s real estate market offers compelling returns through premium residential and commercial developments. Rapid urbanization, strong rental demand, and limited quality supply create value-add opportunities. We focus on prime locations with long-term appreciation potential and immediate rental income.',
@@ -871,7 +919,7 @@
                 highlights: [
                     'Kenya targets 100% renewable energy by 2030 (currently 80%)',
                     'Energy demand growing 5-7% annually outpacing supply',
-                    'Solar irradiance of 4.5-5.5 kWh/m²/day (among world\'s best)'
+                    'Solar irradiance of 4.5-5.5 kWh/mÂ²/day (among world\'s best)'
                 ],
                 market: 'Kenya\'s renewable energy sector is Africa\'s most mature market. Government incentives and long-term PPAs provide stable cash flows.',
                 returns: [
@@ -986,7 +1034,7 @@
             const requirementsHtml = data.requirements.map(req => `<div class="requirement-item">${req}</div>`).join('');
             document.getElementById('modal-requirements').innerHTML = requirementsHtml;
 
-            const projectsHtml = data.projects.map(p => `<div style="padding: 6px 0;">• ${p}</div>`).join('');
+            const projectsHtml = data.projects.map(p => `<div style="padding: 6px 0;">â€¢ ${p}</div>`).join('');
             document.getElementById('modal-projects').innerHTML = projectsHtml;
 
             const risksHtml = data.risks.map(r => 
